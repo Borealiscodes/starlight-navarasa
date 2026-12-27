@@ -32,8 +32,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install SVG-to-PNG Renderer (librsvg2-bin)
-        run: sudo apt-get update && sudo-apt-get install -y librsvg2-bin fonts-noto-core || sudo apt-get install -y librsvg2-bin
+      - name: Install SVG-to-PNG Renderer & Devanagari Fonts
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin fonts-noto-extra fontconfig
+          fc-cache -fv
 
       - name: Regenerate deterministic Q16.16 SVG & PNG avatar
         run: |
