@@ -78,9 +78,12 @@ const RASAS = new Array(
   }
 );
 
+function getItem(arr, idx) {
+  return arr.slice(idx, idx + 1).pop();
+}
+
 let audioEnabled = true;
 let currentAudio = null;
-let audioCtx = null;
 
 function fallbackSpeech(text) {
   if ("speechSynthesis" in window) {
@@ -95,7 +98,8 @@ function narrateRasa(rasa) {
   const plainPhil = rasa.philosophy.replace(/<[^>]+>/g, "");
   const plainGeom = rasa.geometry.replace(/<[^>]+>/g, "");
   const fullText = "Ball " + rasa.num + ": " + rasa.iast + " (" + rasa.sanskrit + "). " + rasa.essence + ". " + plainPhil + " " + plainGeom;
-  document.getElementById("aria-announcer").textContent = fullText;
+  const announcer = document.getElementById("aria-announcer");
+  if (announcer) announcer.textContent = fullText;
 
   if (!audioEnabled) return;
   if (currentAudio) {
@@ -106,31 +110,18 @@ function narrateRasa(rasa) {
     window.speechSynthesis.cancel();
   }
 
-  try {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    const audio = new Audio(rasa.wav);
-    const source = audioCtx.createMediaElementSource(audio);
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 850;
-    source.connect(filter);
-    filter.connect(audioCtx.destination);
-
-    audio.addEventListener("error", () => fallbackSpeech(fullText));
-    audio.play().catch(() => fallbackSpeech(fullText));
-    currentAudio = audio;
-  } catch (_) {
-    fallbackSpeech(fullText);
+  // Direct playback of CI <=850Hz filtered WAV (mobile-safe without AudioContext CORS blocks)
+  const audio = new Audio(rasa.wav);
+  audio.addEventListener("error", () => fallbackSpeech(fullText));
+  const playPromise = audio.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(() => fallbackSpeech(fullText));
   }
+  currentAudio = audio;
 }
 
 const canvas = document.getElementById("mandala");
-const ctx = canvas.getContext("2d");
+const ctx = canvas ? canvas.getContext("2d") : null;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let breathingActive = !prefersReducedMotion;
 let activeRasaNum = 9;
@@ -148,7 +139,7 @@ function drawRoundedBox(x, y, w, h, r) {
 
 function selectRasa(num, speak) {
   activeRasaNum = num;
-  const r = RASAS.find((item) => item.num === num) || RASAS.at(8);
+  const r = RASAS.find((item) => item.num === num) || getItem(RASAS, 8);
   document.getElementById("rasa-meta").textContent = "BALL #" + r.num + " • " + r.clock;
   document.getElementById("rasa-heading").textContent = r.sanskrit + " (" + r.iast + ")";
   document.getElementById("rasa-essence").textContent = r.essence;
@@ -226,6 +217,7 @@ function drawPoolBall(x, y, radius, rasa, isSelected) {
 }
 
 function renderFrame(timestamp) {
+  if (!ctx) return;
   const w = canvas.width;
   const h = canvas.height;
   const cx = w / 2;
@@ -239,6 +231,7 @@ function renderFrame(timestamp) {
   ctx.fillStyle = "#0A0E17";
   ctx.fillRect(0, 0, w, h);
 
+  // 1. 8D Lotus Petals
   for (let layer = 3; layer >= 1; layer--) {
     const petals = layer === 3 ? 16 : 8;
     const baseR = (115 + layer * 54) * breathScale;
@@ -246,9 +239,9 @@ function renderFrame(timestamp) {
     ctx.lineWidth = layer === 1 ? 2.2 : 1.6;
 
     for (let i = 0; i < petals; i++) {
+      const step = (Math.PI * 2) / petals;
+      const theta = i * step + (layer * Math.PI / 8);
 
-const step = (Math.PI * 2) / petals;
-const theta = i * step + (layer * Math.PI / 8);
 const innerR = baseR * 0.52;
 const outerR = baseR * 1.15;
 const spread = step * 0.44;
@@ -261,6 +254,7 @@ ctx.closePath();
 ctx.stroke();
 }
 }
+// 2. Octagrammic {8/3} Perimeter Ring
 const ringR = 258 * (1.0 + (breathScale - 1.0) * 0.5);
 ctx.beginPath();
 ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
@@ -275,25 +269,39 @@ octPts.push({ x: cx + ringR * Math.cos(a), y: cy + ringR * Math.sin(a) });
 ctx.strokeStyle = "rgba(255, 209, 102, 0.55)";
 ctx.lineWidth = 1.5;
 for (let k = 0; k < 8; k++) {
+const p1 = getItem(octPts, k);
+const p2 = getItem(octPts, (k + 3) % 8);
 ctx.beginPath();
-ctx.moveTo(octPts.at(k).x, octPts.at(k).y);
-ctx.lineTo(octPts.at((k + 3) % 8).x, octPts.at((k + 3) % 8).y);
+ctx.moveTo(p1.x, p1.y);
+ctx.lineTo(p2.x, p2.y);
 ctx.stroke();
 }
+// 3. Outer 8 Rasa Balls
 for (let k = 0; k < 8; k++) {
-drawPoolBall(octPts.at(k).x, octPts.at(k).y, 32, RASAS.at(k), activeRasaNum === RASAS.at(k).num);
+const pt = getItem(octPts, k);
+const rasaItem = getItem(RASAS, k);
+drawPoolBall(pt.x, pt.y, 32, rasaItem, activeRasaNum === rasaItem.num);
 }
-drawPoolBall(cx, cy, 68 * (1.0 + (breathScale - 1.0) * 0.35), RASAS.at(8), activeRasaNum === 9);
+// 4. Center #9 Śānta Core
+drawPoolBall(cx, cy, 68 * (1.0 + (breathScale - 1.0) * 0.35), getItem(RASAS, 8), activeRasaNum === 9);
+if (breathingActive) {
 requestAnimationFrame(renderFrame);
 }
+}
 const nav = document.getElementById("ball-nav");
+if (nav) {
 RASAS.forEach((r) => {
 const btn = document.createElement("button");
 btn.textContent = "#" + r.num + " " + r.iast;
 btn.dataset.num = r.num;
-btn.addEventListener("click", () => selectRasa(r.num, true));
+btn.addEventListener("click", () => {
+selectRasa(r.num, true);
+if (!breathingActive) renderFrame(0);
+});
 nav.appendChild(btn);
 });
+}
+if (canvas) {
 canvas.addEventListener("click", (e) => {
 const rect = canvas.getBoundingClientRect();
 const scaleX = canvas.width / rect.width;
@@ -303,13 +311,16 @@ const my = (e.clientY - rect.top) * scaleY;
 for (const hb of ballHitboxes) {
 if (Math.hypot(mx - hb.x, my - hb.y) <= hb.r) {
 selectRasa(hb.num, true);
+if (!breathingActive) renderFrame(0);
 break;
 }
 }
 });
+}
 window.addEventListener("keydown", (e) => {
 if (e.key >= "1" && e.key <= "9") {
 selectRasa(Number(e.key), true);
+if (!breathingActive) renderFrame(0);
 } else if (e.code === "Space" && document.activeElement === canvas) {
 e.preventDefault();
 document.getElementById("btn-breath").click();
@@ -319,6 +330,11 @@ document.getElementById("btn-breath").addEventListener("click", (e) => {
 breathingActive = !breathingActive;
 e.target.setAttribute("aria-pressed", String(breathingActive));
 e.target.textContent = breathingActive ? "Breath: Active (0.125 Hz)" : "Breath: Paused (Static)";
+if (breathingActive) {
+requestAnimationFrame(renderFrame);
+} else {
+renderFrame(0);
+}
 });
 document.getElementById("btn-audio").addEventListener("click", (e) => {
 audioEnabled = !audioEnabled;
@@ -327,9 +343,12 @@ e.target.textContent = audioEnabled ? "Piper TTS (≤850 Hz): ON" : "Piper TTS (
 if (!audioEnabled && currentAudio) currentAudio.pause();
 });
 document.getElementById("btn-replay").addEventListener("click", () => {
-const r = RASAS.find((item) => item.num === activeRasaNum) || RASAS.at(8);
+const r = RASAS.find((item) => item.num === activeRasaNum) || getItem(RASAS, 8);
 narrateRasa(r);
 });
 selectRasa(9, false);
+renderFrame(0);
+if (breathingActive) {
 requestAnimationFrame(renderFrame);
+}
 
