@@ -246,7 +246,7 @@ function renderFrame(timestamp) {
     ctx.lineWidth = layer === 1 ? 2.2 : 1.6;
 
     for (let i = 0; i < petals; i++) {
-Use code with caution.
+
 const step = (Math.PI * 2) / petals;
 const theta = i * step + (layer * Math.PI / 8);
 const innerR = baseR * 0.52;
