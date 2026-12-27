@@ -89,7 +89,7 @@ test("Gate 5: index.html inline <script> syntax and canvas DOM bindings", () => 
   }
 
   // 2. Extract inline <script> block and compile with Node's vm.Script to catch any SyntaxError
-  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+  const scriptMatch = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
   assert.ok(scriptMatch && scriptMatch[1], "Missing inline <script> block in index.html");
   assert.doesNotThrow(() => {
     new vm.Script(scriptMatch[1], { filename: "index.html:inline-script" });
