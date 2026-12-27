@@ -32,10 +32,10 @@ test("Gate 1: Q16.16 fixed-point round-trip invariant", () => {
   assert.equal(fromQ16(65536), 1.0);
 });
 
-test("Gate 2: Dynamic WCAG-AAA (>7.0:1) contrast compliance across avatar.svg and index.html", () => {
+test("Gate 2: Dynamic WCAG-AAA (>7.0:1) contrast compliance across avatar.svg and mandala.js", () => {
   const bg = "#0A0E17";
   const svg = fs.readFileSync("./avatar.svg", "utf8");
-  const html = fs.readFileSync("./index.html", "utf8");
+  const js = fs.readFileSync("./mandala.js", "utf8");
 
   // Extract all non-background, non-black hex colors rendered in avatar.svg
   const svgHexMatches = [...new Set(svg.match(/#[0-9A-Fa-f]{6}/g) || [])]
@@ -48,12 +48,12 @@ test("Gate 2: Dynamic WCAG-AAA (>7.0:1) contrast compliance across avatar.svg an
     assert.ok(ratio >= 7.0, `SVG color ${hex} failed WCAG-AAA against ${bg}: ratio=${ratio.toFixed(2)}`);
   }
 
-  // Extract all Rasa ball colors from index.html RASAS array
-  const htmlColorMatches = [...html.matchAll(/color:\s*"(#[0-9A-Fa-f]{6})"/g)].map((m) => m[1].toUpperCase());
-  assert.equal(htmlColorMatches.length, 9, "Expected 9 Rasa colors in index.html");
-  for (const hex of htmlColorMatches) {
+  // Extract all Rasa ball colors from mandala.js RASAS array
+  const jsColorMatches = [...js.matchAll(/color:\s*"(#[0-9A-Fa-f]{6})"/g)].map((m) => m[1].toUpperCase());
+  assert.equal(jsColorMatches.length, 9, "Expected 9 Rasa colors in mandala.js");
+  for (const hex of jsColorMatches) {
     const ratio = contrastRatio(hex, bg);
-    assert.ok(ratio >= 7.0, `index.html color ${hex} failed WCAG-AAA against ${bg}: ratio=${ratio.toFixed(2)}`);
+    assert.ok(ratio >= 7.0, `mandala.js color ${hex} failed WCAG-AAA against ${bg}: ratio=${ratio.toFixed(2)}`);
   }
 
   assert.ok(contrastRatio("#FFFFFF", "#000000") >= 21.0, "Ball badge contrast must be 21:1");
@@ -80,22 +80,22 @@ test("Gate 4: All 9 Piper <= 850 Hz WAV narration files exist and are non-empty"
   }
 });
 
-test("Gate 5: index.html inline <script> syntax and canvas DOM bindings", () => {
+test("Gate 5: mandala.js syntax and index.html canvas DOM bindings", () => {
   const html = fs.readFileSync("./index.html", "utf8");
+  const js = fs.readFileSync("./mandala.js", "utf8");
 
-  // 1. Verify required DOM IDs exist
+  // 1. Verify required DOM IDs and script tag exist in index.html
   for (const id of ["mandala", "rasa-meta", "rasa-heading", "rasa-essence", "rasa-philosophy", "rasa-geometry", "aria-announcer", "ball-nav"]) {
     assert.ok(html.includes(`id="${id}"`), `Missing required DOM element id="${id}" in index.html`);
   }
+  assert.ok(html.includes('src="./mandala.js"'), 'index.html must load src="./mandala.js"');
 
-  // 2. Extract inline <script> block and compile with Node's vm.Script to catch any SyntaxError
-  const scriptMatch = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
-  assert.ok(scriptMatch && scriptMatch[1], "Missing inline <script> block in index.html");
+  // 2. Compile mandala.js with Node's vm.Script to catch any SyntaxError
   assert.doesNotThrow(() => {
-    new vm.Script(scriptMatch[1], { filename: "index.html:inline-script" });
-  }, "Inline <script> in index.html contains a JavaScript syntax error");
+    new vm.Script(js, { filename: "mandala.js" });
+  }, "mandala.js contains a JavaScript syntax error");
 
   // 3. Verify RASAS array defines all 9 items cleanly
-  const numMatches = [...scriptMatch[1].matchAll(/num:\s*(\d+)/g)].map((m) => Number(m[1]));
+  const numMatches = [...js.matchAll(/num:\s*(\d+)/g)].map((m) => Number(m[1]));
   assert.deepEqual(numMatches, [1, 2, 3, 4, 5, 6, 7, 8, 9], "RASAS array must define balls 1 through 9 in order");
 });
