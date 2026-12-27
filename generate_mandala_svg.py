@@ -20,6 +20,7 @@ WHITE_CUE = "#FFFFFF"
 RING_STROKE = "#E2E8F0"
 
 SVG_NS = "http://" + "www." + "w3.org/2000/svg"
+DEVANAGARI_FONT = "'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif"
 
 NAVARASA_NODES = [
     (1, "12:00", "शृङ्गार", "Śṛṅgāra", "#FF85B3"),
@@ -106,9 +107,8 @@ def render_ball_svg(
 
   # Large, crisp outer typography positioned cleanly outside the mandala ring
   if is_stripe:
-    # Center #9 Śānta label tucked cleanly inside the bottom white curve of the 9-ball
     lines.append(
-        f'    <text x="{fmt(cx)}" y="{fmt(cy + r * 0.72)}" fill="#000000" font-family="system-ui, sans-serif"'
+        f'    <text x="{fmt(cx)}" y="{fmt(cy + r * 0.72)}" fill="#000000" font-family="{DEVANAGARI_FONT}"'
         ' font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="central">'
         f"{sanskrit}</text>"
     )
@@ -118,19 +118,17 @@ def render_ball_svg(
         f"{iast}</text>"
     )
   else:
-    # Place Sanskrit + IAST radially outside each satellite ball
     cos_a = math.cos(angle)
     sin_a = math.sin(angle)
     label_dist = r + 34.0
     lx = cx + label_dist * cos_a
     ly = cy + label_dist * sin_a
 
-    # Nudge top/bottom labels slightly for balanced visual breathing room
     if abs(cos_a) < 0.2:
       ly = cy + (r + 36.0) * (1 if sin_a > 0 else -1)
 
     lines.append(
-        f'    <text x="{fmt(lx)}" y="{fmt(ly - 8)}" fill="{WHITE_CUE}" font-family="system-ui, sans-serif"'
+        f'    <text x="{fmt(lx)}" y="{fmt(ly - 8)}" fill="{WHITE_CUE}" font-family="{DEVANAGARI_FONT}"'
         ' font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">'
         f"{sanskrit}</text>"
     )
@@ -155,7 +153,7 @@ def generate_svg(size: int = 800, output_path: str = "avatar.svg") -> str:
       '  <g id="lotus-petals" fill="none">',
   ]
 
-  # 1. Three concentric curved lotus petal rings (organic arches matching concept art)
+  # 1. Three concentric curved lotus petal rings
   petal_specs = [
       (16, 108.0, 232.0, math.pi / 16.0, 0.34, GOLD_PETAL, 2.4),
       (8,  98.0,  204.0, 0.0,            0.46, CYAN_PETAL, 2.6),
