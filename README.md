@@ -1,4 +1,4 @@
-# starlight-navarasa (v1.0 Baseline 🪷🎱)
+# starlight-navarasa (v1.0 Baseline 🪷🎱) (Currently broken 💔 strobing html 5 canvas wav files rendered) 
 
 Offline, zero-dependency **9-Rasa (Navarasa) 8D Lotus Mandala & Pranayama Canvas** built in signed **Q16.16 fixed-point integer math** (`1.0 === 65,536`).
 
