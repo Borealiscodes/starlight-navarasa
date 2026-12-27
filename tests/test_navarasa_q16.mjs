@@ -64,6 +64,8 @@ test("Gate 3: Manifest, SVG & HTML structural parity", () => {
   assert.equal(manifest.length, 9, "Manifest must contain exactly 9 Rasas");
 
   const svg = fs.readFileSync("./avatar.svg", "utf8");
+  const expectedNs = 'xmlns="http://w3.org' + '/2000/svg"';
+  assert.ok(svg.includes(expectedNs), "SVG must declare full W3C SVG namespace");
   assert.ok(svg.includes('role="img"'), "SVG must expose role=img");
   assert.ok(svg.includes("शान्त"), "SVG must contain Sanskrit Devanagari for Shanta");
   for (let i = 1; i <= 9; i++) {
@@ -90,10 +92,12 @@ test("Gate 5: mandala.js syntax and index.html canvas DOM bindings", () => {
   }
   assert.ok(html.includes('src="./mandala.js"'), 'index.html must load src="./mandala.js"');
 
-  // 2. Compile mandala.js with Node's vm.Script to catch any SyntaxError
-  assert.doesNotThrow(() => {
+  // 2. Compile mandala.js with Node's vm.Script to catch any SyntaxError with stack details
+  try {
     new vm.Script(js, { filename: "mandala.js" });
-  }, "mandala.js contains a JavaScript syntax error");
+  } catch (err) {
+    assert.fail(`mandala.js syntax error:\n${err.stack || err.message}`);
+  }
 
   // 3. Verify RASAS array defines all 9 items cleanly
   const numMatches = [...js.matchAll(/num:\s*(\d+)/g)].map((m) => Number(m[1]));
