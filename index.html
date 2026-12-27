@@ -257,7 +257,7 @@
     ];
 
     let audioEnabled = true;
-
+Use code with caution.
 let currentAudio = null;
 let audioCtx = null;
 function fallbackSpeech(text) {
@@ -317,7 +317,7 @@ ctx.arcTo(x, y + h, x, y, r);
 ctx.arcTo(x, y, x + w, y, r);
 ctx.closePath();
 }
-function selectRasa(num, speak = true) {
+function selectRasa(num, speak) {
 activeRasaNum = num;
 const r = RASAS.find((item) => item.num === num) || RASAS[8];
 document.getElementById("rasa-meta").textContent = "BALL #" + r.num + " • " + r.clock;
@@ -361,7 +361,7 @@ ctx.arc(x, y, badgeR, 0, Math.PI * 2);
 ctx.fillStyle = "#FFFFFF";
 ctx.fill();
 ctx.fillStyle = "#000000";
-ctx.font = bold ${Math.round(badgeR * 1.25)}px system-ui, sans-serif;
+ctx.font = "bold " + Math.round(badgeR * 1.25) + "px system-ui, sans-serif";
 ctx.textAlign = "center";
 ctx.textBaseline = "middle";
 ctx.fillText(String(rasa.num), x, y + 1);
@@ -393,7 +393,6 @@ const breathQ16 = toQ16(1.0 + 0.032 * Math.sin(phase));
 const breathScale = fromQ16(breathQ16);
 ctx.fillStyle = "#0A0E17";
 ctx.fillRect(0, 0, w, h);
-// 1. 8D Lotus Petals
 for (let layer = 3; layer >= 1; layer--) {
 const petals = layer === 3 ? 16 : 8;
 const baseR = (115 + layer * 54) * breathScale;
@@ -414,7 +413,6 @@ ctx.closePath();
 ctx.stroke();
 }
 }
-// 2. Octagrammic {8/3} Perimeter Ring
 const ringR = 258 * (1.0 + (breathScale - 1.0) * 0.5);
 ctx.beginPath();
 ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
@@ -434,11 +432,9 @@ ctx.moveTo(octPts[k].x, octPts[k].y);
 ctx.lineTo(octPts[(k + 3) % 8].x, octPts[(k + 3) % 8].y);
 ctx.stroke();
 }
-// 3. Outer 8 Rasa Balls
 for (let k = 0; k < 8; k++) {
 drawPoolBall(octPts[k].x, octPts[k].y, 32, RASAS[k], activeRasaNum === RASAS[k].num);
 }
-// 4. Center #9 Śānta Core
 drawPoolBall(cx, cy, 68 * (1.0 + (breathScale - 1.0) * 0.35), RASAS[8], activeRasaNum === 9);
 requestAnimationFrame(renderFrame);
 }
@@ -491,6 +487,5 @@ requestAnimationFrame(renderFrame);
 </script>
 </body>
 </html>
-
 
 
