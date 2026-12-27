@@ -34,7 +34,7 @@ jobs:
 
       - name: Install Piper TTS & FFmpeg
         run: |
-          sudo apt-get update && sudo-apt-get install -y ffmpeg jq || sudo apt-get install -y ffmpeg jq
+          sudo apt-get update && sudo apt-get install -y ffmpeg jq || sudo apt-get install -y ffmpeg jq
           pip install --no-cache-dir piper-tts
 
       - name: Generate deterministic Q16.16 SVG avatar
@@ -42,17 +42,20 @@ jobs:
 
       - name: Synthesize <= 850 Hz Piper narration WAVs
         run: |
+          set -euo pipefail
           mkdir -p audio/models
           python3 -m piper.download_voices --data-dir audio/models en_GB-alan-medium
 
           jq -c '.[]' audio/rasas_manifest.json | while read -r item; do
             ID=$(echo "$item" | jq -r '.id')
             TEXT=$(echo "$item" | jq -r '.text')
-            echo "$TEXT" | piper --model audio/models/en_GB-alan-medium.onnx --output_file "audio/${ID}_raw.wav"
+            echo "$TEXT" | piper --model audio/models/en_GB-alan-medium.onnx --output-file "audio/${ID}_raw.wav"
             ffmpeg -y -i "audio/${ID}_raw.wav" -af "lowpass=f=850" "audio/${ID}.wav"
             rm -f "audio/${ID}_raw.wav"
+            test -s "audio/${ID}.wav"
           done
           rm -rf audio/models
+          ls -lh audio/*.wav
 
       - name: Run Q16.16, SVG & WCAG-AAA Verification Gates
         run: node --test tests/*.mjs
