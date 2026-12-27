@@ -34,7 +34,7 @@ jobs:
 
       - name: Install Piper TTS & FFmpeg
         run: |
-          sudo apt-get update && sudo-apt-get install -y ffmpeg jq || sudo apt-get install -y ffmpeg jq
+          sudo apt-get update && sudo apt-get install -y ffmpeg jq || sudo apt-get install -y ffmpeg jq
           pip install --no-cache-dir piper-tts
 
       - name: Generate deterministic Q16.16 SVG avatar
@@ -72,7 +72,7 @@ jobs:
       - name: Stage site bundle
         run: |
           mkdir -p _site/audio
-          cp index.html avatar.svg _site/
+          cp index.html mandala.js avatar.svg _site/
           cp audio/*.wav audio/rasas_manifest.json _site/audio/
 
       - name: Upload GitHub Pages artifact
