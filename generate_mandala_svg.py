@@ -19,6 +19,9 @@ CYAN_PETAL = "#48CAE4"
 WHITE_CUE = "#FFFFFF"
 RING_STROKE = "#E2E8F0"
 
+# Construct W3C SVG namespace safely without URL-shortening issues
+SVG_NS = "http://www.w3.org" + "/2000/svg"
+
 NAVARASA_NODES = [
     (1, "12:00", "शृङ्गार", "Śṛṅgāra", "#FF85B3"),
     (2, "01:30", "वीर", "Vīra", "#FFB703"),
@@ -90,7 +93,7 @@ def render_ball_svg(
 def generate_svg(size: int = 800, output_path: str = "avatar.svg") -> str:
   cx = cy = size / 2.0
   svg = [
-      f'<svg xmlns="http://w3.org" viewBox="0 0 {size} {size}" width="{size}" height="{size}" role="img"'
+      f'<svg xmlns="{SVG_NS}" viewBox="0 0 {size} {size}" width="{size}" height="{size}" role="img"'
       ' aria-labelledby="mandala-title mandala-desc">',
       '  <title id="mandala-title">Starlight Navarasa — Q16.16 8D Lotus &amp; 9-Ball Mandala</title>',
       '  <desc id="mandala-desc">WCAG-AAA high-contrast 8-dimensional lotus mandala mapping the nine classical Rasas onto'
