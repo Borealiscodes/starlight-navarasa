@@ -18,7 +18,7 @@ Maps the nine classical aesthetic essences of the *Nāṭyaśāstra* onto an 8-d
 | **8** | `10:30` | **हास्य** | *Hāsya* | Joy, Playfulness, Levity | Effortless combination shot dropping cleanly into place |
 | **9** | `CENTER` | **शान्त** | *Śānta* | Peace, Stillness, Equilibrium | The invariant center—all trajectories return to rest |
 
-## ♿ Accessibility & Calm Sensory Guarantees
+## Accessibility & Calm Sensory Guarantees
 
 - **WCAG-AAA Contrast (`> 7.0:1`):** Every ball badge (`21:1`), Sanskrit pill, and mandala ring is verified against `#0A0E17` Midnight Slate.
 - **Pranayama Breathing Motion (`0.125 Hz`):** An 8-second deterministic sine-table breath cycle (`4s` inhale / `4s` exhale) with zero strobe, zero camera shake, and automatic `prefers-reduced-motion` compliance.
