@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -34,7 +34,7 @@ jobs:
 
       - name: Install Piper TTS & FFmpeg
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg jq || sudo apt-get install -y ffmpeg jq
+          sudo apt-get update && sudo-apt-get install -y ffmpeg jq || sudo apt-get install -y ffmpeg jq
           pip install --no-cache-dir piper-tts
 
       - name: Generate deterministic Q16.16 SVG avatar
@@ -59,6 +59,15 @@ jobs:
 
       - name: Run Q16.16, SVG & WCAG-AAA Verification Gates
         run: node --test tests/*.mjs
+
+      - name: Commit generated SVG & <= 850 Hz WAVs to repo
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add avatar.svg audio/*.wav
+          git diff --staged --quiet || git commit -m "chore(ci): synthesize <=850Hz Piper WAVs & Q16.16 SVG [skip ci]"
+          git push
 
       - name: Stage site bundle
         run: |
