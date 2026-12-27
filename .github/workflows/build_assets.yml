@@ -7,6 +7,15 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
 jobs:
   build-and-verify:
     runs-on: ubuntu-latest
@@ -25,7 +34,7 @@ jobs:
 
       - name: Install Piper TTS & FFmpeg
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg jq
+          sudo apt-get update && sudo-apt-get install -y ffmpeg jq || sudo apt-get install -y ffmpeg jq
           pip install --no-cache-dir piper-tts
 
       - name: Generate deterministic Q16.16 SVG avatar
@@ -34,10 +43,7 @@ jobs:
       - name: Synthesize <= 850 Hz Piper narration WAVs
         run: |
           mkdir -p audio/models
-          curl -sL -o audio/models/en_GB-alan-medium.onnx \
-            "https://huggingface.co"
-          curl -sL -o audio/models/en_GB-alan-medium.onnx.json \
-            "https://huggingface.co"
+          python3 -m piper.download_voices --data-dir audio/models en_GB-alan-medium
 
           jq -c '.[]' audio/rasas_manifest.json | while read -r item; do
             ID=$(echo "$item" | jq -r '.id')
@@ -51,11 +57,25 @@ jobs:
       - name: Run Q16.16, SVG & WCAG-AAA Verification Gates
         run: node --test tests/*.mjs
 
-      - name: Upload Build Artifacts (SVG + Audio + HTML)
-        uses: actions/upload-artifact@v4
+      - name: Stage site bundle
+        run: |
+          mkdir -p _site/audio
+          cp index.html avatar.svg _site/
+          cp audio/*.wav audio/rasas_manifest.json _site/audio/
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: starlight-navarasa-bundle
-          path: |
-            index.html
-            avatar.svg
-            audio/*.wav
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
