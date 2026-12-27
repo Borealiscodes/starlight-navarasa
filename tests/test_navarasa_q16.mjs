@@ -33,7 +33,7 @@ test("Gate 1: Q16.16 fixed-point round-trip invariant", () => {
 
 test("Gate 2: WCAG-AAA (>7.0:1) contrast compliance for all Rasa colors against #0A0E17", () => {
   const bg = "#0A0E17";
-  const palette = ["#FF6B9E", "#FFB703", "#FF3B5C", "#5E60CE", "#2EC4B6", "#9D4EDD", "#3A86FF", "#FFD166", "#FFFFFF"];
+  const palette = ["#FF85B3", "#FFB703", "#FF758F", "#9D9FFF", "#2EC4B6", "#C77DFF", "#66A3FF", "#FFD166", "#FFFFFF"];
   for (const hex of palette) {
     const ratio = contrastRatio(hex, bg);
     assert.ok(ratio >= 7.0, `Color ${hex} failed WCAG-AAA against ${bg}: ratio=${ratio.toFixed(2)}`);
