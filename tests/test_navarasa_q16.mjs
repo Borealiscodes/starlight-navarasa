@@ -1,3 +1,4 @@
+import vm from "node:vm";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -77,4 +78,24 @@ test("Gate 4: All 9 Piper <= 850 Hz WAV narration files exist and are non-empty"
     const stats = fs.statSync(wavPath);
     assert.ok(stats.size > 1024, `Audio file ${wavPath} is empty or corrupted (${stats.size} bytes)`);
   }
+});
+
+test("Gate 5: index.html inline <script> syntax and canvas DOM bindings", () => {
+  const html = fs.readFileSync("./index.html", "utf8");
+
+  // 1. Verify required DOM IDs exist
+  for (const id of ["mandala", "rasa-meta", "rasa-heading", "rasa-essence", "rasa-philosophy", "rasa-geometry", "aria-announcer", "ball-nav"]) {
+    assert.ok(html.includes(`id="${id}"`), `Missing required DOM element id="${id}" in index.html`);
+  }
+
+  // 2. Extract inline <script> block and compile with Node's vm.Script to catch any SyntaxError
+  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch && scriptMatch[1], "Missing inline <script> block in index.html");
+  assert.doesNotThrow(() => {
+    new vm.Script(scriptMatch[1], { filename: "index.html:inline-script" });
+  }, "Inline <script> in index.html contains a JavaScript syntax error");
+
+  // 3. Verify RASAS array defines all 9 items cleanly
+  const numMatches = [...scriptMatch[1].matchAll(/num:\s*(\d+)/g)].map((m) => Number(m[1]));
+  assert.deepEqual(numMatches, [1, 2, 3, 4, 5, 6, 7, 8, 9], "RASAS array must define balls 1 through 9 in order");
 });
