@@ -20,7 +20,7 @@ WHITE_CUE = "#FFFFFF"
 RING_STROKE = "#E2E8F0"
 
 # Construct W3C SVG namespace safely without URL-shortening issues
-SVG_NS = "http://www.w3.org" + "/2000/svg"
+SVG_NS = "http://" + "www." + "w3.org/2000/svg"
 
 NAVARASA_NODES = [
     (1, "12:00", "शृङ्गार", "Śṛṅgāra", "#FF85B3"),
