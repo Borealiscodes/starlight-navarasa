@@ -69,3 +69,12 @@ test("Gate 3: Manifest, SVG & HTML structural parity", () => {
     assert.ok(svg.includes(`id="rasa-ball-${i}"`), `Missing SVG group for ball ${i}`);
   }
 });
+
+test("Gate 4: All 9 Piper <= 850 Hz WAV narration files exist and are non-empty", () => {
+  for (let i = 1; i <= 9; i++) {
+    const wavPath = `./audio/rasa_0${i}.wav`;
+    assert.ok(fs.existsSync(wavPath), `Missing audio file: ${wavPath}`);
+    const stats = fs.statSync(wavPath);
+    assert.ok(stats.size > 1024, `Audio file ${wavPath} is empty or corrupted (${stats.size} bytes)`);
+  }
+});
