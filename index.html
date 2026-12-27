@@ -271,7 +271,7 @@ window.speechSynthesis.speak(utter);
 function narrateRasa(rasa) {
 const plainPhil = rasa.philosophy.replace(/<[^>]+>/g, "");
 const plainGeom = rasa.geometry.replace(/<[^>]+>/g, "");
-const fullText = Ball ${rasa.num}: ${rasa.iast} (${rasa.sanskrit}). ${rasa.essence}. ${plainPhil} ${plainGeom};
+const fullText = "Ball " + rasa.num + ": " + rasa.iast + " (" + rasa.sanskrit + "). " + rasa.essence + ". " + plainPhil + " " + plainGeom;
 document.getElementById("aria-announcer").textContent = fullText;
 if (!audioEnabled) return;
 if (currentAudio) {
@@ -320,8 +320,8 @@ ctx.closePath();
 function selectRasa(num, speak = true) {
 activeRasaNum = num;
 const r = RASAS.find((item) => item.num === num) || RASAS[8];
-document.getElementById("rasa-meta").textContent = BALL #${r.num} • ${r.clock};
-document.getElementById("rasa-heading").textContent = ${r.sanskrit} (${r.iast});
+document.getElementById("rasa-meta").textContent = "BALL #" + r.num + " • " + r.clock;
+document.getElementById("rasa-heading").textContent = r.sanskrit + " (" + r.iast + ")";
 document.getElementById("rasa-essence").textContent = r.essence;
 document.getElementById("rasa-philosophy").innerHTML = r.philosophy;
 document.getElementById("rasa-geometry").innerHTML = r.geometry;
@@ -366,8 +366,8 @@ ctx.textAlign = "center";
 ctx.textBaseline = "middle";
 ctx.fillText(String(rasa.num), x, y + 1);
 const labelY = y + radius + 16;
-ctx.font = bold ${rasa.stripe ? 15 : 13}px system-ui, sans-serif;
-const labelText = ${rasa.sanskrit} • ${rasa.iast};
+ctx.font = "bold " + (rasa.stripe ? 15 : 13) + "px system-ui, sans-serif";
+const labelText = rasa.sanskrit + " • " + rasa.iast;
 const textW = ctx.measureText(labelText).width;
 const pillW = textW + 16;
 const pillH = 22;
@@ -445,7 +445,7 @@ requestAnimationFrame(renderFrame);
 const nav = document.getElementById("ball-nav");
 RASAS.forEach((r) => {
 const btn = document.createElement("button");
-btn.textContent = #${r.num} ${r.iast};
+btn.textContent = "#" + r.num + " " + r.iast;
 btn.dataset.num = r.num;
 btn.addEventListener("click", () => selectRasa(r.num, true));
 nav.appendChild(btn);
