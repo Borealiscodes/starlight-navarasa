@@ -31,17 +31,34 @@ test("Gate 1: Q16.16 fixed-point round-trip invariant", () => {
   assert.equal(fromQ16(65536), 1.0);
 });
 
-test("Gate 2: WCAG-AAA (>7.0:1) contrast compliance for all Rasa colors against #0A0E17", () => {
+test("Gate 2: Dynamic WCAG-AAA (>7.0:1) contrast compliance across avatar.svg and index.html", () => {
   const bg = "#0A0E17";
-  const palette = ["#FF85B3", "#FFB703", "#FF758F", "#9D9FFF", "#2EC4B6", "#C77DFF", "#66A3FF", "#FFD166", "#FFFFFF"];
-  for (const hex of palette) {
+  const svg = fs.readFileSync("./avatar.svg", "utf8");
+  const html = fs.readFileSync("./index.html", "utf8");
+
+  // Extract all non-background, non-black hex colors rendered in avatar.svg
+  const svgHexMatches = [...new Set(svg.match(/#[0-9A-Fa-f]{6}/g) || [])]
+    .map((h) => h.toUpperCase())
+    .filter((h) => h !== bg && h !== "#000000");
+
+  assert.ok(svgHexMatches.length >= 9, "Expected at least 9 distinct foreground colors in avatar.svg");
+  for (const hex of svgHexMatches) {
     const ratio = contrastRatio(hex, bg);
-    assert.ok(ratio >= 7.0, `Color ${hex} failed WCAG-AAA against ${bg}: ratio=${ratio.toFixed(2)}`);
+    assert.ok(ratio >= 7.0, `SVG color ${hex} failed WCAG-AAA against ${bg}: ratio=${ratio.toFixed(2)}`);
   }
+
+  // Extract all Rasa ball colors from index.html RASAS array
+  const htmlColorMatches = [...html.matchAll(/color:\s*"(#[0-9A-Fa-f]{6})"/g)].map((m) => m[1].toUpperCase());
+  assert.equal(htmlColorMatches.length, 9, "Expected 9 Rasa colors in index.html");
+  for (const hex of htmlColorMatches) {
+    const ratio = contrastRatio(hex, bg);
+    assert.ok(ratio >= 7.0, `index.html color ${hex} failed WCAG-AAA against ${bg}: ratio=${ratio.toFixed(2)}`);
+  }
+
   assert.ok(contrastRatio("#FFFFFF", "#000000") >= 21.0, "Ball badge contrast must be 21:1");
 });
 
-test("Gate 3: Manifest & Generated SVG parity", () => {
+test("Gate 3: Manifest, SVG & HTML structural parity", () => {
   const manifest = JSON.parse(fs.readFileSync("./audio/rasas_manifest.json", "utf8"));
   assert.equal(manifest.length, 9, "Manifest must contain exactly 9 Rasas");
 
