@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -32,16 +32,31 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Regenerate deterministic Q16.16 SVG avatar
-        run: python3 generate_mandala_svg.py
+      - name: Install SVG-to-PNG Renderer (librsvg2-bin)
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin fonts-noto-core || sudo apt-get install -y librsvg2-bin
+
+      - name: Regenerate deterministic Q16.16 SVG & PNG avatar
+        run: |
+          python3 generate_mandala_svg.py
+          rsvg-convert -w 1024 -h 1024 avatar.svg -o avatar.png
+          test -s avatar.png
 
       - name: Run Q16.16, SVG, Audio & WCAG-AAA Verification Gates
         run: node --test tests/*.mjs
 
+      - name: Commit updated SVG & PNG avatar to repo
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add avatar.svg avatar.png
+          git diff --staged --quiet || git commit -m "chore(ci): update deterministic SVG & PNG avatar [skip ci]"
+          git push
+
       - name: Stage site bundle
         run: |
           mkdir -p _site/audio
-          cp index.html mandala.js avatar.svg _site/
+          cp index.html mandala.js avatar.svg avatar.png _site/
           cp audio/*.wav audio/rasas_manifest.json _site/audio/
 
       - name: Upload GitHub Pages artifact
