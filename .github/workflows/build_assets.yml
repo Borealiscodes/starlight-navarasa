@@ -1,0 +1,61 @@
+name: Build Navarasa SVG, <=850Hz Piper Audio & Verify WCAG-AAA Gates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python & Node.js
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Piper TTS & FFmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg jq
+          pip install --no-cache-dir piper-tts
+
+      - name: Generate deterministic Q16.16 SVG avatar
+        run: python3 generate_mandala_svg.py
+
+      - name: Synthesize <= 850 Hz Piper narration WAVs
+        run: |
+          mkdir -p audio/models
+          curl -sL -o audio/models/en_GB-alan-medium.onnx \
+            "https://huggingface.co"
+          curl -sL -o audio/models/en_GB-alan-medium.onnx.json \
+            "https://huggingface.co"
+
+          jq -c '.[]' audio/rasas_manifest.json | while read -r item; do
+            ID=$(echo "$item" | jq -r '.id')
+            TEXT=$(echo "$item" | jq -r '.text')
+            echo "$TEXT" | piper --model audio/models/en_GB-alan-medium.onnx --output_file "audio/${ID}_raw.wav"
+            ffmpeg -y -i "audio/${ID}_raw.wav" -af "lowpass=f=850" "audio/${ID}.wav"
+            rm -f "audio/${ID}_raw.wav"
+          done
+          rm -rf audio/models
+
+      - name: Run Q16.16, SVG & WCAG-AAA Verification Gates
+        run: node --test tests/*.mjs
+
+      - name: Upload Build Artifacts (SVG + Audio + HTML)
+        uses: actions/upload-artifact@v4
+        with:
+          name: starlight-navarasa-bundle
+          path: |
+            index.html
+            avatar.svg
+            audio/*.wav
