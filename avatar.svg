@@ -57,7 +57,7 @@
     <circle cx="400.000" cy="162.000" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="400.000" cy="162.000" r="14.850" fill="#FFFFFF"/>
     <text x="400.000" y="163.000" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">1</text>
-    <text x="400.000" y="85.000" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">शृङ्गार</text>
+    <text x="400.000" y="85.000" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">शृङ्गार</text>
     <text x="400.000" y="104.000" fill="#FF85B3" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Śṛṅgāra</text>
   </g>
   <g id="rasa-ball-2" aria-label="Ball 2: Vīra (वीर)">
@@ -70,7 +70,7 @@
     <circle cx="568.291" cy="231.709" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="568.291" cy="231.709" r="14.850" fill="#FFFFFF"/>
     <text x="568.291" y="232.709" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">2</text>
-    <text x="615.668" y="176.332" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">वीर</text>
+    <text x="615.668" y="176.332" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">वीर</text>
     <text x="615.668" y="195.332" fill="#FFB703" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Vīra</text>
   </g>
   <g id="rasa-ball-3" aria-label="Ball 3: Raudra (रौद्र)">
@@ -83,7 +83,7 @@
     <circle cx="638.000" cy="400.000" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="638.000" cy="400.000" r="14.850" fill="#FFFFFF"/>
     <text x="638.000" y="401.000" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">3</text>
-    <text x="705.000" y="392.000" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">रौद्र</text>
+    <text x="705.000" y="392.000" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">रौद्र</text>
     <text x="705.000" y="411.000" fill="#FF758F" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Raudra</text>
   </g>
   <g id="rasa-ball-4" aria-label="Ball 4: Adbhuta (अद्भुत)">
@@ -96,7 +96,7 @@
     <circle cx="568.291" cy="568.291" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="568.291" cy="568.291" r="14.850" fill="#FFFFFF"/>
     <text x="568.291" y="569.291" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">4</text>
-    <text x="615.668" y="607.668" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">अद्भुत</text>
+    <text x="615.668" y="607.668" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">अद्भुत</text>
     <text x="615.668" y="626.668" fill="#9D9FFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Adbhuta</text>
   </g>
   <g id="rasa-ball-5" aria-label="Ball 5: Bībhatsa (बीभत्स)">
@@ -109,7 +109,7 @@
     <circle cx="400.000" cy="638.000" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="400.000" cy="638.000" r="14.850" fill="#FFFFFF"/>
     <text x="400.000" y="639.000" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">5</text>
-    <text x="400.000" y="699.000" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">बीभत्स</text>
+    <text x="400.000" y="699.000" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">बीभत्स</text>
     <text x="400.000" y="718.000" fill="#2EC4B6" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Bībhatsa</text>
   </g>
   <g id="rasa-ball-6" aria-label="Ball 6: Bhaya (भय)">
@@ -122,7 +122,7 @@
     <circle cx="231.709" cy="568.291" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="231.709" cy="568.291" r="14.850" fill="#FFFFFF"/>
     <text x="231.709" y="569.291" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">6</text>
-    <text x="184.332" y="607.668" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">भय</text>
+    <text x="184.332" y="607.668" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">भय</text>
     <text x="184.332" y="626.668" fill="#C77DFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Bhaya</text>
   </g>
   <g id="rasa-ball-7" aria-label="Ball 7: Karuṇa (करुण)">
@@ -135,7 +135,7 @@
     <circle cx="162.000" cy="400.000" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="162.000" cy="400.000" r="14.850" fill="#FFFFFF"/>
     <text x="162.000" y="401.000" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">7</text>
-    <text x="95.000" y="392.000" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">करुण</text>
+    <text x="95.000" y="392.000" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">करुण</text>
     <text x="95.000" y="411.000" fill="#66A3FF" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Karuṇa</text>
   </g>
   <g id="rasa-ball-8" aria-label="Ball 8: Hāsya (हास्य)">
@@ -148,7 +148,7 @@
     <circle cx="231.709" cy="231.709" r="33.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="231.709" cy="231.709" r="14.850" fill="#FFFFFF"/>
     <text x="231.709" y="232.709" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="19.008" font-weight="900" text-anchor="middle" dominant-baseline="central">8</text>
-    <text x="184.332" y="176.332" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">हास्य</text>
+    <text x="184.332" y="176.332" fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">हास्य</text>
     <text x="184.332" y="195.332" fill="#FFD166" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Hāsya</text>
   </g>
   <g id="rasa-ball-9" aria-label="Ball 9: Śānta (शान्त)">
@@ -162,7 +162,7 @@
     <circle cx="400.000" cy="400.000" r="84.000" fill="none" stroke="#E2E8F0" stroke-width="3"/>
     <circle cx="400.000" cy="400.000" r="37.800" fill="#FFFFFF"/>
     <text x="400.000" y="401.000" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="48.384" font-weight="900" text-anchor="middle" dominant-baseline="central">9</text>
-    <text x="400.000" y="460.480" fill="#000000" font-family="system-ui, sans-serif" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="central">शान्त</text>
+    <text x="400.000" y="460.480" fill="#000000" font-family="'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="central">शान्त</text>
     <text x="400.000" y="475.600" fill="#000000" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">Śānta</text>
   </g>
 </svg>
