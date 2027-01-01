@@ -91,6 +91,11 @@ test("Gate 5: mandala.js syntax and index.html canvas DOM bindings", () => {
     assert.ok(html.includes(`id="${id}"`), `Missing required DOM element id="${id}" in index.html`);
   }
   assert.ok(html.includes('src="./mandala.js"'), 'index.html must load src="./mandala.js"');
+  assert.deepEqual(
+    html.match(/<script\b[^>]*>/gi),
+    ['<script src="./mandala.js">'],
+    "index.html must load the canvas script once without an unclosed inline script"
+  );
 
   // 2. Compile mandala.js with Node's vm.Script to catch any SyntaxError with stack details
   try {
