@@ -1,4 +1,10 @@
-# starlight-navarasa (v1.0 Baseline 🪷🎱) (Currently broken 💔 strobing html 5 canvas wav files rendered) 
+# 🪷 Starlight Navarasa — Q16.16 8D Lotus & 9-Ball Mandala
+
+**Live Canvas:** [**https://borealiscodes.github.io/starlight-navarasa/**](https://borealiscodes.github.io/starlight-navarasa/)
+
+> *Built with a little help from GitHub Copilot to get across the finish line—turning deterministic `Q16.16` fixed-point math, 8D lotus projections, `0.125 Hz` breath pacing, and `<= 850 Hz` Piper TTS narration into calming, offline-friendly AI slop.*
+
+---
 
 Offline, zero-dependency **9-Rasa (Navarasa) 8D Lotus Mandala & Pranayama Canvas** built in signed **Q16.16 fixed-point integer math** (`1.0 === 65,536`).
 
